@@ -106,11 +106,11 @@ class TestPortfolioOptimisation:
 
     def test_calculate_mean_variance_fallback(self) -> None:
         data = {
-            "AAPL": pd.DataFrame(columns=["Returns"]),
-            "MSFT": pd.DataFrame(columns=["Returns"]),
+            "AAPL": pd.DataFrame({"Returns": [0.01, 0.02, 0.03]}),
+            "MSFT": pd.DataFrame({"Returns": [0.02, 0.03, 0.04]}),
         }
 
-        mean_returns, cov_matrix = calculate_mean_variance(data)
+        mean_returns, cov_matrix = calculate_mean_variance(data, lookback_days=0)
 
         assert list(mean_returns.index) == ["AAPL", "MSFT"]
         assert list(cov_matrix.columns) == ["AAPL", "MSFT"]
