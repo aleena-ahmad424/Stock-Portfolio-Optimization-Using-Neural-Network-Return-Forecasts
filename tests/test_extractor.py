@@ -6,6 +6,9 @@ import pandas as pd
 
 from src.extractor import extract_data
 
+from unittest.mock import patch
+import pandas as pd
+
 
 class TestExtractor:
     """Test data extraction."""
@@ -40,3 +43,20 @@ class TestExtractor:
                 assert all(
                     pd.Timestamp(d) <= pd.Timestamp(end_date) for d in data[tickers[0]].index
                 )
+    @patch("src.extractor.yf.Ticker")
+    def test_extract_data_download_error(self, mock_ticker):
+        """Test handling of Yahoo Finance download errors."""
+        mock_ticker.return_value.history.side_effect = Exception("Download failed")
+
+        data = extract_data(["AAPL"])
+
+        assert data == {}
+
+    @patch("src.extractor.yf.Ticker")
+    def test_extract_data_empty_response(self, mock_ticker):
+        """Test handling of empty stock data."""
+        mock_ticker.return_value.history.return_value = pd.DataFrame()
+
+        data = extract_data(["INVALID"])
+
+        assert data == {}
