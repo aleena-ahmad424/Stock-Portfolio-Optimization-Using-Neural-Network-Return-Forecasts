@@ -3,7 +3,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
-from unittest.mock import patch
 
 from src.settings import MAXIMUM_ALLOCATION, MINIMUM_ALLOCATION, RISK_AVERSION
 
@@ -103,30 +102,3 @@ def optimize_portfolio_mean_variance(
         ticker: float(weight) for ticker, weight in zip(tickers, result.x, strict=True)
     }
     return weights
-
-def test_calculate_mean_variance_fallback(self) -> None:
-    data = {
-        "AAPL": pd.DataFrame(columns=["Returns"]),
-        "MSFT": pd.DataFrame(columns=["Returns"]),
-    }
-
-    mean_returns, cov_matrix = calculate_mean_variance(data)
-
-    assert list(mean_returns.index) == ["AAPL", "MSFT"]
-    assert list(cov_matrix.columns) == ["AAPL", "MSFT"]
-
-
-@patch("src.optimiser.minimize")
-def test_optimize_portfolio_initial_weights(self, mock_minimize):
-    mock_minimize.return_value.success = True
-    mock_minimize.return_value.x = np.array([0.5, 0.5])
-
-    data = {
-        "AAPL": pd.DataFrame({"Returns": [0.01, 0.02]}),
-        "MSFT": pd.DataFrame({"Returns": [0.02, 0.03]}),
-    }
-
-    optimize_portfolio_mean_variance(data)
-
-    initial_weights = mock_minimize.call_args.args[1]
-    np.testing.assert_array_equal(initial_weights, np.array([0.5, 0.5]))   

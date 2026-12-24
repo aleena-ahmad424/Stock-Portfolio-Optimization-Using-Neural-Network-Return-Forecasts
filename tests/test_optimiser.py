@@ -7,7 +7,7 @@ from src.optimiser import (
     calculate_mean_variance,
     optimize_portfolio_mean_variance,
 )
-
+from unittest.mock import patch
 
 class TestPortfolioOptimisation:
     """Test portfolio optimisation functions."""
@@ -102,3 +102,31 @@ class TestPortfolioOptimisation:
         assert np.isclose(sum(optimal_weights.values()), 1.0, rtol=1e-5)
         assert all(w >= min_allocation for w in optimal_weights.values())
         assert all(w <= 1.0 for w in optimal_weights.values())
+
+
+    def test_calculate_mean_variance_fallback(self) -> None:
+        data = {
+            "AAPL": pd.DataFrame(columns=["Returns"]),
+            "MSFT": pd.DataFrame(columns=["Returns"]),
+        }
+
+        mean_returns, cov_matrix = calculate_mean_variance(data)
+
+        assert list(mean_returns.index) == ["AAPL", "MSFT"]
+        assert list(cov_matrix.columns) == ["AAPL", "MSFT"]
+
+
+    @patch("src.optimiser.minimize")
+    def test_optimize_portfolio_initial_weights(self, mock_minimize):
+        mock_minimize.return_value.success = True
+        mock_minimize.return_value.x = np.array([0.5, 0.5])
+
+        data = {
+            "AAPL": pd.DataFrame({"Returns": [0.01, 0.02]}),
+            "MSFT": pd.DataFrame({"Returns": [0.02, 0.03]}),
+        }
+
+        optimize_portfolio_mean_variance(data)
+
+        initial_weights = mock_minimize.call_args.args[1]
+        np.testing.assert_array_equal(initial_weights, np.array([0.5, 0.5]))       
