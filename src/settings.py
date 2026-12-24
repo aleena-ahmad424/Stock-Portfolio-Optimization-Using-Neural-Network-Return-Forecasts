@@ -27,7 +27,7 @@ PORTFOLIO_TICKERS = [
 ]
 
 # Database
-SUPABASE_TABLE_NAME = "stock_optimisation_store"
+SUPABASE_TABLE_NAME = "optimisation_results"
 
 # Holiday name mapping for Prophet model
 HOLIDAY_NAME_MAP = {
