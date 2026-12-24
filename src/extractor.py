@@ -49,11 +49,11 @@ def _extract_single_ticker_data(ticker: str, start_date: str, end_date: str) -> 
     try:
         stock = yf.Ticker(ticker)
         df = stock.history(start=start_date, end=end_date)
-        df_processed = _process_ticker_dataframe(df)
 
         if df.empty:
             logger.warning(f"No data available for ticker: {ticker}")
             return None
+        df_processed = _process_ticker_dataframe(df)
 
         return df_processed
 
