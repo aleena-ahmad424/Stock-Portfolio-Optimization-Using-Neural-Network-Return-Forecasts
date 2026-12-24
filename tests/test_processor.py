@@ -149,3 +149,18 @@ class TestProcessor:
         assert recent_prices["TICKER1"][0] == expected_start_price
         # Last value should be most recent price
         assert recent_prices["TICKER1"][-1] == float(df.iloc[-1]["Price"])
+
+    def test_preprocess_data_empty_input(self) -> None:
+        """Test preprocessing with no stock data."""
+        result = preprocess_data({})
+        assert result == {}
+
+
+    def test_collect_recent_prices_empty_dataframe(self) -> None:
+        """Test collecting prices when a ticker has an empty DataFrame."""
+        empty_df = pd.DataFrame(columns=["Price", "Returns"])
+
+        result = collect_recent_prices({"AAPL": empty_df})
+
+        assert result == {"AAPL": []}   
+        
