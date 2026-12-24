@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from datetime import date
 from functools import lru_cache
+from streamlit_autorefresh import st_autorefresh
 
 import altair as alt
 import pandas as pd
@@ -15,6 +16,11 @@ from src.database import get_supabase_client
 from src.settings import SUPABASE_TABLE_NAME
 
 st.set_page_config(page_title="Portfolio Forecast Dashboard", layout="wide")
+
+st_autorefresh(
+    interval=300000,
+    key="dashboard_refresh"
+)
 
 
 @st.cache_data(ttl=300)

@@ -25,6 +25,7 @@ plotly = "^6.4.0"
 altair = "^5.5.0"
 python-dotenv = "^1.2.1"
 pyarrow = "19.0.1"
+streamlit-autorefresh = "^1.0.1"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^7.4.0"
