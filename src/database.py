@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import uuid
+from dotenv import load_dotenv
 from datetime import datetime
 from typing import Any
 
@@ -13,6 +14,7 @@ from supabase import Client, create_client
 
 from src.settings import SUPABASE_TABLE_NAME
 
+load_dotenv()
 logger = logging.getLogger(__name__)
 
 

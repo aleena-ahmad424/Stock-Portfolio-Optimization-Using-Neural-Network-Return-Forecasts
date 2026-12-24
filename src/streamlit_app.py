@@ -131,7 +131,17 @@ def compute_prediction_performance(data_json: str) -> pd.DataFrame:
                 }
             )
 
-    perf_df = pd.DataFrame(records)
+    perf_df = pd.DataFrame(
+        records,
+        columns=[
+            "ticker",
+            "prediction_date",
+            "evaluation_date",
+            "predicted_price",
+            "actual_price",
+            "error",
+        ],
+    )
     if perf_df.empty:
         return perf_df
 
